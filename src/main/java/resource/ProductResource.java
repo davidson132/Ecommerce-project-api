@@ -6,6 +6,7 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.QueryParam;
 
 import java.util.List;
 import java.util.Map;
@@ -62,8 +63,8 @@ public class ProductResource {
 	
 	@GET
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response getProducts() {
-		List<ProductResponseDto> products = service.getProducts().stream().map(ProductResponseDto::new).toList();
+	public Response getProducts(@QueryParam("name") String name) {
+		List<ProductResponseDto> products = service.getProducts(name).stream().map(ProductResponseDto::new).toList();
 		return Response.ok(products).build();
 	}
 	

@@ -37,8 +37,8 @@ public class ProductService {
 		return product;
 	}
 	
-	public List<Product> getProducts(){
-		return productRepo.getProducts();
+	public List<Product> getProducts(String name){
+		return productRepo.getProducts(name);
 	}
 	
 	public Optional<Product> getProductById(ObjectId id){

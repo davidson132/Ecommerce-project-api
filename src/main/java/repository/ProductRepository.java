@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 import org.bson.types.ObjectId;
 
@@ -36,8 +37,17 @@ public class ProductRepository {
 		products.insertOne(product);
 	}
 	
-	public List<Product> getProducts(){
-		return products.find().into(new ArrayList<>());
+	public List<Product> getProducts(String name){
+		if(name == null || name.isBlank()) {
+			return products.find().into(new ArrayList<>());
+		}
+		
+		String searchText = name.trim();
+		//If characters such as * or . exist, it will treat them as literal text. The quote method will turn it into literal text.
+		String literalText = Pattern.quote(searchText);
+		
+		//Mongodb regex search for the text, the 'i' argument makes this case insensitive search
+		return products.find(Filters.regex("name", literalText, "i")).into(new ArrayList<>());
 	}
 	
 	public Optional<Product> getProductById(ObjectId id){
